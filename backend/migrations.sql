@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS patchdb;
+USE patchdb;
+
+CREATE TABLE IF NOT EXISTS mesures (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  temperature FLOAT,
+  humidity FLOAT,
+  ph FLOAT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS alerts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  mesure_id INT,
+  type VARCHAR(100),
+  message TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (mesure_id) REFERENCES mesures(id)
+);

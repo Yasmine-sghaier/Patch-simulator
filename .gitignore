@@ -1,0 +1,15 @@
+# Ignore node modules everywhere
+**/node_modules/
+
+# Ignore env files
+**/.env
+
+# Logs
+*.log
+
+# Docker volumes
+data/
+docker/data/
+
+# Build
+dc-frontend/build/
